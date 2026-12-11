@@ -1024,19 +1024,29 @@ def insertGreatestCommonDivisors(self, head):
 
     prev = dummy
 
-    # Move prev to node before left
+    # Move prev to the node just before the left position
     for _ in range(left - 1):
         prev = prev.next
 
     curr = prev.next
 
-    # Reverse section
-    for _ in range(right - left):
-        temp = curr.next
+    # Store the nodes before and at the beginning of the sublist
+    before_left = prev
+    before_right = curr
 
-        curr.next = temp.next
-        temp.next = prev.next
-        prev.next = temp
+    # Initialize prev as None to reverse the sublist independently
+    prev = None
+
+    # Reverse the links between left and right
+    for _ in range(right - left + 1):
+        nextnode = curr.next  
+        curr.next = prev      
+        prev = curr           
+        curr = nextnode       
+
+    # Connect the reversed sublist back to the original list
+    before_left.next = prev   # Connect previous part to new head
+    before_right.next = curr  # Connect new tail to remaining part
 
     return dummy.next</code></pre>
         <div class="complexity-box">
