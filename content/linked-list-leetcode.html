@@ -1078,38 +1078,38 @@ def insertGreatestCommonDivisors(self, head):
 
     <div class="solution-block">
         <div class="solution-label">Python</div>
-        <pre><code>def reverseKGroup(self, head, k):
-    dummy = ListNode(0)
-    dummy.next = head
+        <pre><code>
+    def getLength(self,node):
+        count=0
+        while node:
+            count+=1
+            node=node.next
+        return count
+    def reverseKGroup(self, head: ListNode | None, k: int) -> ListNode | None:
+        headlen=self.getLength(head)
+        ngrp=headlen//k
+        
+        dummy=ListNode(0)
+        dummy.next=head
+        prev=dummy
+        curr=dummy.next
 
-    group_prev = dummy
+        for _ in range(ngrp):
+            grp_before_left=prev
+            grp_before_right=curr
+            prev=None
+            for _ in range(k):
+                nextnode=curr.next
+                curr.next=prev
+                prev=curr
+                curr=nextnode
+            grp_before_left.next=prev
+            grp_before_right.next=curr
 
-    while True:
-        # Find kth node
-        kth = group_prev
-
-        for _ in range(k):
-            kth = kth.next
-
-            if not kth:
-                return dummy.next
-
-        group_next = kth.next
-
-        # Reverse group
-        prev = group_next
-        curr = group_prev.next
-
-        while curr != group_next:
-            nextnode = curr.next
-            curr.next = prev
-            prev = curr
-            curr = nextnode
-
-        # Connect previous group
-        temp = group_prev.next
-        group_prev.next = kth
-        group_prev = temp</code></pre>
+            prev=grp_before_right
+        
+        return dummy.next
+        </code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(n)</div>
             <div><strong>Space:</strong> O(1)</div>
