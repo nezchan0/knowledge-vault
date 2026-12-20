@@ -261,6 +261,12 @@
             <span class="index-diff diff-easy">Easy</span>
         </a>
 
+        <a class="index-item" href="#q34">
+            <span class="index-num">34.</span>
+            <span class="index-title">Find First and Last Position of Element</span>
+            <span class="index-diff diff-med">Med</span>
+        </a>
+      
         <a class="index-item" href="#q367">
             <span class="index-num">367.</span>
             <span class="index-title">Valid Perfect Square</span>
@@ -295,12 +301,6 @@
             <span class="index-num">410.</span>
             <span class="index-title">Split Array Largest Sum</span>
             <span class="index-diff diff-hard">Hard</span>
-        </a>
-
-        <a class="index-item" href="#q34">
-            <span class="index-num">34.</span>
-            <span class="index-title">Find First and Last Position of Element</span>
-            <span class="index-diff diff-med">Med</span>
         </a>
 
         <a class="index-item" href="#q33">
@@ -465,6 +465,54 @@
 
 <hr>
 
+
+<!-- ============================================================
+     Q10: 34. Find First and Last Position of Element in Sorted Array
+============================================================ -->
+
+<div class="question-section" id="q34" data-approaches="boundary-bs">
+
+    <div class="question-header">
+        <span class="index-diff diff-med">Med</span>
+        <h2>34. Find First and Last Position of Element in Sorted Array</h2>
+        <div class="approach-tags">
+            <span class="tag tag-technique">Boundary BS</span>
+        </div>
+    </div>
+
+    <p class="question-prompt">Given a sorted array and a <code>target</code>, return its first and last index, or <code>[-1,-1]</code> if absent.</p>
+
+    <div class="solution-block">
+        <div class="solution-label">Python</div>
+        <pre><code>def BS(findfirst):
+            low,high=0,len(nums)-1
+            ans=-1
+            while low<=high:
+                mid=(low+high)//2
+                if nums[mid]==target:
+                    ans=mid
+                    if findfirst:
+                        high=mid-1
+                    else:
+                        low=mid+1
+                elif nums[mid]>target:
+                    high=mid-1
+                else:
+                    low=mid+1
+            return ans
+        return [BS(True),BS(False)]</code></pre>
+        <div class="complexity-box">
+            <div><strong>Time:</strong> O(log n)</div>
+            <div><strong>Space:</strong> O(1)</div>
+        </div>
+    </div>
+
+    <a href="#top" class="back-to-top">↑ Top</a>
+</div>
+
+<hr>
+
+              
 <!-- ============================================================
      Q4: 367. Valid Perfect Square
 ============================================================ -->
@@ -785,52 +833,6 @@
         return low</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(n log(sum(nums)))</div>
-            <div><strong>Space:</strong> O(1)</div>
-        </div>
-    </div>
-
-    <a href="#top" class="back-to-top">↑ Top</a>
-</div>
-
-<hr>
-
-<!-- ============================================================
-     Q10: 34. Find First and Last Position of Element in Sorted Array
-============================================================ -->
-
-<div class="question-section" id="q34" data-approaches="boundary-bs">
-
-    <div class="question-header">
-        <span class="index-diff diff-med">Med</span>
-        <h2>34. Find First and Last Position of Element in Sorted Array</h2>
-        <div class="approach-tags">
-            <span class="tag tag-technique">Boundary BS</span>
-        </div>
-    </div>
-
-    <p class="question-prompt">Given a sorted array and a <code>target</code>, return its first and last index, or <code>[-1,-1]</code> if absent.</p>
-
-    <div class="solution-block">
-        <div class="solution-label">Python</div>
-        <pre><code>def BS(findfirst):
-            low,high=0,len(nums)-1
-            ans=-1
-            while low<=high:
-                mid=(low+high)//2
-                if nums[mid]==target:
-                    ans=mid
-                    if findfirst:
-                        high=mid-1
-                    else:
-                        low=mid+1
-                elif nums[mid]>target:
-                    high=mid-1
-                else:
-                    low=mid+1
-            return ans
-        return [BS(True),BS(False)]</code></pre>
-        <div class="complexity-box">
-            <div><strong>Time:</strong> O(log n)</div>
             <div><strong>Space:</strong> O(1)</div>
         </div>
     </div>
