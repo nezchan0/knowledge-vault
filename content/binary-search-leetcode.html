@@ -499,7 +499,18 @@
             else:
                 high = mid - 1
 
-        return False</code></pre>
+        return False
+        
+        """
+        if num<2:
+            return True
+        x=num
+        while x*x>num:
+            x=(x+num//x)//2  #Newton's Method O(loglogN)
+        return x*x==num
+        """
+                          
+                          </code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(log n)</div>
             <div><strong>Space:</strong> O(1)</div>
