@@ -812,44 +812,23 @@
 
     <div class="solution-block">
         <div class="solution-label">Python</div>
-        <pre><code>class Solution:
-    def searchRange(self, nums, target):
-
-        def first_position():
-            low, high = 0, len(nums) - 1
-            result = -1
-
-            while low <= high:
-                mid = (low + high) // 2
-
-                if nums[mid] == target:
-                    result = mid
-                    high = mid - 1
-                elif nums[mid] < target:
-                    low = mid + 1
+        <pre><code>def BS(findfirst):
+            low,high=0,len(nums)-1
+            ans=-1
+            while low<=high:
+                mid=(low+high)//2
+                if nums[mid]==target:
+                    ans=mid
+                    if findfirst:
+                        high=mid-1
+                    else:
+                        low=mid+1
+                elif nums[mid]>target:
+                    high=mid-1
                 else:
-                    high = mid - 1
-
-            return result
-
-        def last_position():
-            low, high = 0, len(nums) - 1
-            result = -1
-
-            while low <= high:
-                mid = (low + high) // 2
-
-                if nums[mid] == target:
-                    result = mid
-                    low = mid + 1
-                elif nums[mid] < target:
-                    low = mid + 1
-                else:
-                    high = mid - 1
-
-            return result
-
-        return [first_position(), last_position()]</code></pre>
+                    low=mid+1
+            return ans
+        return [BS(True),BS(False)]</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(log n)</div>
             <div><strong>Space:</strong> O(1)</div>
