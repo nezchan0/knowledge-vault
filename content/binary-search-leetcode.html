@@ -918,17 +918,14 @@
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
     def findPeakElement(self, nums):
-        left, right = 0, len(nums) - 1
-
-        while left < right:
-            mid = (left + right) // 2
-
-            if nums[mid] < nums[mid + 1]:
-                left = mid + 1
+        low,high=0,len(nums)-1
+        while low<high:
+            mid=(low+high)//2
+            if nums[mid]<nums[mid+1]:
+                low=mid+1
             else:
-                right = mid
-
-        return left</code></pre>
+                high=mid
+        return low</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(log n)</div>
             <div><strong>Space:</strong> O(1)</div>
@@ -960,16 +957,13 @@
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
     def findMin(self, nums):
-        low, high = 0, len(nums) - 1
-
-        while low < high:
-            mid = (low + high) // 2
-
-            if nums[mid] > nums[high]:
-                low = mid + 1
+        low,high=0,len(nums)-1
+        while low<high:
+            mid=(low+high)//2
+            if nums[mid]<nums[high]:
+                high=mid
             else:
-                high = mid
-
+                low=mid+1
         return nums[low]</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(log n)</div>
@@ -1002,20 +996,15 @@
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
     def findMin(self, nums):
-        low, high = 0, len(nums) - 1
-
-        while low < high:
-            mid = (low + high) // 2
-
-            if nums[mid] > nums[high]:
-                low = mid + 1
-
-            elif nums[mid] < nums[high]:
-                high = mid
-
+        low,high=0,len(nums)-1
+        while low<high:
+            mid=(low+high)//2
+            if nums[mid]<nums[high]:
+                high=mid
+            elif nums[mid]==nums[high]:
+                high-=1
             else:
-                high -= 1
-
+                low=mid+1
         return nums[low]</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(log n) avg, O(n) worst case</div>
