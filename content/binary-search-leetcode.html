@@ -919,9 +919,9 @@
         <pre><code>class Solution:
     def findPeakElement(self, nums):
         low,high=0,len(nums)-1
-        while low<high:
+        while low < high:
             mid=(low+high)//2
-            if nums[mid]<nums[mid+1]:
+            if nums[mid] < nums[mid+1]:
                 low=mid+1
             else:
                 high=mid
@@ -958,9 +958,9 @@
         <pre><code>class Solution:
     def findMin(self, nums):
         low,high=0,len(nums)-1
-        while low<high:
+        while low < high:
             mid=(low+high)//2
-            if nums[mid]<nums[high]:
+            if nums[mid] < nums[high]:
                 high=mid
             else:
                 low=mid+1
@@ -996,10 +996,11 @@
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
     def findMin(self, nums):
+          
         low,high=0,len(nums)-1
-        while low<high:
+        while low < high:
             mid=(low+high)//2
-            if nums[mid]<nums[high]:
+            if nums[mid] < nums[high]:
                 high=mid
             elif nums[mid]==nums[high]:
                 high-=1
