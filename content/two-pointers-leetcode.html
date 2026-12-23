@@ -260,6 +260,12 @@
             <span class="index-diff diff-easy">Easy</span>
         </a>
 
+        <a class="index-item" href="#q125">
+            <span class="index-num">125.</span>
+            <span class="index-title">Valid Palindrome</span>
+            <span class="index-diff diff-easy">Easy</span>
+        </a>
+
         <a class="index-item" href="#q75">
             <span class="index-num">75.</span>
             <span class="index-title">Sort Colors</span>
@@ -377,6 +383,55 @@
 
 <hr>
 
+<!-- ============================================================
+     Q12: 125. Valid Palindrome
+============================================================ -->
+
+<div class="question-section" id="q125" data-approaches="two-pointers">
+
+    <div class="question-header">
+        <span class="index-diff diff-easy">Easy</span>
+        <h2>125. Valid Palindrome</h2>
+        <div class="approach-tags">
+            <span class="tag tag-technique">Two Pointers</span>
+        </div>
+    </div>
+
+    <p class="question-prompt">
+        Given a string <code>s</code>, determine if it is a palindrome,
+        considering only alphanumeric characters and ignoring cases.
+        Return <code>true</code> if it is a palindrome, otherwise return
+        <code>false</code>.
+    </p>
+
+    <div class="solution-block">
+        <div class="solution-label">Python - Two Pointers (Optimal)</div>
+        <pre><code>class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        left, right = 0, len(s) - 1
+
+        while left < right:
+            if not s[left].isalnum():
+                left += 1
+            elif not s[right].isalnum():
+                right -= 1
+            elif s[left].lower() != s[right].lower():
+                return False
+            else:
+                left += 1
+                right -= 1
+
+        return True</code></pre>
+
+        <div class="complexity-box">
+            <div><strong>Time:</strong> O(n)</div>
+            <div><strong>Space:</strong> O(1)</div>
+        </div>
+    </div>
+
+    <a href="#top" class="back-to-top">↑ Top</a>
+</div>
+<hr>
 
 <!-- ============================================================
      Q5: 75. Sort Colors
