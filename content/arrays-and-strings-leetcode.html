@@ -754,32 +754,18 @@
     <div class="solution-block">
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
         intervals.sort(key=lambda x: x[0])
 
-        ansarr = []
-        index = 0
-        currmerger = intervals[0]
+        merged = [intervals[0]]
 
-        while index < len(intervals):
-            if currmerger[1] >= intervals[index][0]:
-                currmerger[1] = max(
-                    currmerger[1],
-                    intervals[index][1]
-                )
-                currmerger[0] = min(
-                    currmerger[0],
-                    intervals[index][0]
-                )
+        for start, end in intervals[1:]:
+            if start <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], end)
             else:
-                ansarr.append(currmerger)
-                currmerger = intervals[index]
+                merged.append([start, end])
 
-            index += 1
-
-        ansarr.append(currmerger)
-
-        return ansarr</code></pre>
+        return merged</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(n log n)</div>
             <div><strong>Space:</strong> O(n)</div>
