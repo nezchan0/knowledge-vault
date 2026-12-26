@@ -656,32 +656,26 @@
         <div class="solution-label">Python</div>
         <pre><code>class Solution:
     def summaryRanges(self, nums: List[int]) -> List[str]:
-        if len(nums) == 0:
-            return []
+        result = []
+        start_index = 0
 
-        rangearr = []
-        prev = nums[0]
-        nex = nums[0]
+        while start_index < len(nums):
+            range_start = nums[start_index]
 
-        for i in range(0, len(nums) - 1):
-            nex = nums[i]
+            while (start_index + 1 < len(nums) and
+                   nums[start_index + 1] == nums[start_index] + 1):
+                start_index += 1
 
-            if nums[i + 1] - nums[i] == 1:
-                if prev == nex:
-                    rangearr.append(f"{prev}")
-                else:
-                    rangearr.append(f"{prev}->{nex}")
+            range_end = nums[start_index]
 
-                prev = nums[i + 1]
+            if range_start == range_end:
+                result.append(str(range_start))
+            else:
+                result.append(f"{range_start}->{range_end}")
 
-        nex = nums[len(nums) - 1]
+            start_index += 1
 
-        if prev == nex:
-            rangearr.append(f"{prev}")
-        else:
-            rangearr.append(f"{prev}->{nex}")
-
-        return rangearr</code></pre>
+        return result</code></pre>
         <div class="complexity-box">
             <div><strong>Time:</strong> O(n)</div>
             <div><strong>Space:</strong> O(1) — excluding output</div>
