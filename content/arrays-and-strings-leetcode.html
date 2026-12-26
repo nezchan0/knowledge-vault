@@ -662,8 +662,7 @@
         while start_index < len(nums):
             range_start = nums[start_index]
 
-            while (start_index + 1 < len(nums) and
-                   nums[start_index + 1] == nums[start_index] + 1):
+            while (start_index + 1 < len(nums) and nums[start_index + 1] == nums[start_index] + 1):
                 start_index += 1
 
             range_end = nums[start_index]
